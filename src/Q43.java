@@ -15,30 +15,26 @@ public class Q43 {
 
         Arrays.fill(product, '0');
 
-        int carry = 0;
-        int productStart = product.length - 1;
-        int index = product.length - 1;
         for (int i = shortNum.length - 1; i >= 0; i--) {
             for (int j = longNum.length - 1; j >= 0; j--) {
-                int p = (shortNum[i] - '0') * (longNum[j] - '0') + (product[index] - '0') + carry;
+                int p = (shortNum[i] - '0') * (longNum[j] - '0') + (product[i + j + 1] - '0');
 
-                carry = p / 10;
-                p %= 10;
-
-                product[index] = (char) (p + '0');
-                index--;
+                product[i + j] += (p / 10);
+                product[i + j + 1] = (char) (p % 10 + '0');
             }
-            index = --productStart;
         }
 
-        if (carry > 0) {
-            product[0] = (char) (carry + '0');
+        int index2 = product.length - 1;
+        for (int k = 0; k < product.length; k++) {
+            if (product[k] != '0') {
+                index2 = k;
+                break;
+            }
         }
-
-        return new String(product);
+        return new String(Arrays.copyOfRange(product, index2, product.length));
     }
 
     public static void main(String[] args) {
-        System.out.println(multipy("99", "99")); 
+        System.out.println(multipy("123", "456"));
     }
 }
