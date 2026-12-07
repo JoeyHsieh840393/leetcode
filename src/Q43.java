@@ -1,37 +1,30 @@
-import java.util.Arrays;
-
 public class Q43 {
     public static String multipy(String num1, String num2) {
-        char[] product = new char[num1.length() + num2.length()];
-        char[] longNum, shortNum;
-
-        if (num1.length() > num2.length()) {
-            longNum = num1.toCharArray();
-            shortNum = num2.toCharArray();
-        } else {
-            longNum = num2.toCharArray();
-            shortNum = num1.toCharArray();
+        if (num1.equals("0") || num2.equals("0")) {
+            return "0";
         }
 
-        Arrays.fill(product, '0');
+        int[] product = new int[num1.length() + num2.length()];
+        char[] multiplicand = num1.toCharArray(), multiplier = num2.toCharArray();
 
-        for (int i = shortNum.length - 1; i >= 0; i--) {
-            for (int j = longNum.length - 1; j >= 0; j--) {
-                int p = (shortNum[i] - '0') * (longNum[j] - '0') + (product[i + j + 1] - '0');
-
-                product[i + j] += (p / 10);
-                product[i + j + 1] = (char) (p % 10 + '0');
+        for (int i = multiplicand.length - 1; i >= 0; i--) {
+            for (int j = multiplier.length - 1; j >= 0; j--) {
+                product[i + j + 1] += (multiplicand[i] - '0') * (multiplier[j] - '0');
             }
         }
 
-        int index2 = product.length - 1;
-        for (int k = 0; k < product.length; k++) {
-            if (product[k] != '0') {
-                index2 = k;
-                break;
-            }
+        for (int k = product.length - 1; k > 0; k--) {
+            product[k - 1] += product[k] / 10;
+            product[k] = product[k] % 10;
         }
-        return new String(Arrays.copyOfRange(product, index2, product.length));
+
+        StringBuilder sb = new  StringBuilder(product.length);
+
+        for (int k = (product[0] == 0 ? 1 : 0); k < product.length; k++) {
+            sb.append(product[k]);
+        }
+
+        return sb.toString();
     }
 
     public static void main(String[] args) {
