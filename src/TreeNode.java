@@ -1,5 +1,3 @@
-package com.example;
-
 public class TreeNode {
     int val;
     TreeNode left;
@@ -18,3 +16,4 @@ public class TreeNode {
         this.right = right;
     }
 }
+

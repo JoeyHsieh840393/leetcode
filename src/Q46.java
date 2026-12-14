@@ -8,12 +8,6 @@ public class Q46 {
         return result;
     }
 
-    public static List<List<Integer>> permute3(int[] nums) {
-        List<List<Integer>> result = new ArrayList<>();
-        permute3(nums, 0, new boolean[nums.length], new ArrayList<>(), result);
-        return result;
-    }
-
     private static void permute(int[] nums, boolean[] usedIndices, List<Integer> collect, List<List<Integer>> result) {
         if (collect.size() == nums.length) {
             result.add(new ArrayList<>(collect));
@@ -30,30 +24,6 @@ public class Q46 {
             collect.remove(collect.size() - 1);
             usedIndices[i] = false;
         }
-    }
-
-    private static void permute3(int[] nums, int start, boolean[] usedIndices, List<Integer> collect,
-            List<List<Integer>> result) {
-        if (collect.size() == nums.length) {
-            result.add(new ArrayList<>(collect));
-            return;
-        }
-
-        if (start >= nums.length) {
-            return;
-        }
-
-        if (usedIndices[start]) {
-            permute3(nums, start + 1, usedIndices, collect, result);
-            return;
-        }
-
-        collect.add(nums[start]);
-        usedIndices[start] = true;
-        permute3(nums, 0, usedIndices, collect, result);
-        collect.remove(collect.size() - 1);
-        usedIndices[start] = false;
-        permute3(nums, start + 1, usedIndices, collect, result);
     }
 
     public static List<List<Integer>> permute2(int[] nums) {
