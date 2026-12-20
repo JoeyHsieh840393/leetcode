@@ -1,27 +1,49 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Q501 {
-    public static int[] findMode(TreeNode root) {
-        return null;
+    private int currentCount = 0;
+    private int maxCount = 0;
+    private TreeNode prevNode = null;
+
+    public int[] findMode(TreeNode root) {
+        currentCount = 0;
+        maxCount = 0;
+        prevNode = null;
+        List<Integer> modes = new ArrayList<>();
+        inOrderTraverse(root, modes);
+
+        int[] result = new int[modes.size()];
+        for (int i = 0; i < modes.size(); i++) {
+            result[i] = modes.get(i);
+        }
+        return result;
     }
 
-    private static void retrieve(TreeNode root) {
-        if (root == null) {
+    private void inOrderTraverse(TreeNode currentNode, List<Integer> modes) {
+        if (currentNode == null) {
             return;
         }
 
-        retrieve(root.left);
-        retrieve(root.right);
-        System.out.print(root.val + ", ");
-    }
+        inOrderTraverse(currentNode.left, modes);
 
-    public static void main(String[] args) {
-        TreeNode root = new TreeNode(1);
-        TreeNode node1 = new TreeNode(2);
-        TreeNode node2 = new TreeNode(3);
+        if (prevNode != null && prevNode.val == currentNode.val) {
+            currentCount++;
+        } else {
+            currentCount = 1;
+        }
 
-        root.left = node1;
-        root.right = node2;
+        if (currentCount == maxCount) {
+            modes.add(currentNode.val);
+        } else if (currentCount > maxCount) {
+            maxCount = currentCount;
+            modes.clear();
+            modes.add(currentNode.val);
+        }
 
-        retrieve(root);
+        prevNode = currentNode;
+
+        inOrderTraverse(currentNode.right, modes);
     }
 }
 
