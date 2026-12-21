@@ -1,5 +1,3 @@
-package com.example;
-
 public class Q405 {
     public static String toHex(int num) {
 
@@ -7,27 +5,18 @@ public class Q405 {
             return "0";
         }
 
-        boolean isNegative = false;
+        boolean isNegative = num < 0;
 
-        if (num < 0) {
-            isNegative = true;
-            num = (num + 1) * -1;
-        }
+        num = Math.abs(num);
 
         // int[] arr = new int[32];
-        char[] arr = new char[8];
+        int[] arr = new int[8];
         int index = arr.length - 1;
 
         while (num > 0 && index >= 0) {
             int remain = num % 16;
 
-            if (remain > 9) {
-                arr[index--] = (char) ('a' + (remain - 10));
-            } else {
-                arr[index--] = (char) ('0' + remain);
-            }
-
-            // arr[index--] = remain;
+            arr[index--] = remain;
             num /= 16;
         }
 
@@ -63,8 +52,8 @@ public class Q405 {
     }
 
     public static void main(String[] args) {
-        System.out.println(toHex(-1));
-        // System.out.println(toHex(Integer.MAX_VALUE));
+        System.out.println(toHex2(-1));
+        // System.out.println(toHex2(Integer.MAX_VALUE));
         // System.out.println(toHex(Integer.MIN_VALUE));
     }
 }
